@@ -1,5 +1,9 @@
 # CPU Scheduler Visualizer
 
+![banner](banner.svg)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) ![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+
 A web app that shows how an operating system might order processes on one CPU.
 
 **[Try it live](https://sloth-zip.github.io/cpu-scheduler/)**
