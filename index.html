@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduler Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>CPU Scheduler Visualizer</h1>
+  <p>Enter processes, pick a method and press Run. A lower priority number runs first.</p>
+  <table>
+    <thead><tr><th></th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="row">
+    <button id="add" type="button">Add process</button>
+    <label>Method
+      <select id="method">
+        <option value="FCFS">First Come First Served</option>
+        <option value="SJF">Shortest Job First</option>
+        <option value="SRTF">Shortest Remaining Time First</option>
+        <option value="Priority">Priority (non-preemptive)</option>
+        <option value="RR">Round Robin</option>
+      </select>
+    </label>
+    <label>Quantum (Round Robin) <input id="quantum" type="number" min="1" value="2"></label>
+    <button id="run" type="button">Run</button>
+  </div>
+  <p id="error" role="alert"></p>
+  <section id="output">
+    <h2>Timeline</h2>
+    <div id="gantt"></div>
+    <h2>Results</h2>
+    <table id="results"></table>
+    <p id="averages"></p>
+  </section>
+</main>
+<script src="scheduler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
