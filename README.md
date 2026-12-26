@@ -8,6 +8,8 @@ A web app that shows how an operating system might order processes on one CPU.
 
 **[Try it live](https://sloth-zip.github.io/cpu-scheduler/)**
 
+[![Preview of Cpu Scheduler](https://sloth-zip.github.io/previews/cpu-scheduler.jpg)](https://sloth-zip.github.io/cpu-scheduler/)
+
 ## Features
 - First Come First Served
 - Shortest Job First
