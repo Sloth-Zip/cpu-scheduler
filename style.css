@@ -83,3 +83,23 @@ th, td { padding: 0.35rem; }
 #error { color: #ffa3b8; }
 #results { background: rgba(255, 255, 255, 0.04); }
 #results th, #results td { border: 1px solid var(--line); }
+
+/* Liquid blur background + theme toggle */
+.liquid { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.liquid i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; opacity: 0.34; }
+.liquid i:nth-child(1) { width: 46vmax; height: 46vmax; left: -12vmax; top: -10vmax; background: radial-gradient(circle at 35% 35%, #7a4dff, transparent 70%); animation: lq1 22s ease-in-out infinite alternate; }
+.liquid i:nth-child(2) { width: 40vmax; height: 40vmax; right: -10vmax; top: 18vh; background: radial-gradient(circle at 40% 40%, #ff4fa3, transparent 70%); animation: lq2 26s ease-in-out infinite alternate; }
+.liquid i:nth-child(3) { width: 44vmax; height: 44vmax; left: 20vw; bottom: -18vmax; background: radial-gradient(circle at 50% 40%, #4f7dff, transparent 70%); animation: lq3 30s ease-in-out infinite alternate; }
+.liquid .follow { width: 26vmax; height: 26vmax; left: 0; top: 0; opacity: 0.3; background: radial-gradient(circle, #8b5cf6, transparent 68%); animation: none; transform: translate3d(50vw, 40vh, 0); }
+@keyframes lq1 { to { transform: translate3d(18vw, 22vh, 0) scale(1.2); } }
+@keyframes lq2 { to { transform: translate3d(-22vw, 14vh, 0) scale(0.85); } }
+@keyframes lq3 { to { transform: translate3d(-18vw, -20vh, 0) scale(1.15); } }
+.home, main > section, .win, [class*="card"], fieldset { backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); }
+.tbtn { position: fixed; z-index: 60; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); cursor: pointer; padding: 0; transition: transform 0.2s; }
+.tbtn:hover { transform: rotate(14deg); }
+.tbtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tbtn .sun { display: none; }
+html[data-theme="dark"] .tbtn .sun { display: block; }
+html[data-theme="dark"] .tbtn .moon { display: none; }
+@media (prefers-reduced-motion: reduce) { .liquid i { animation: none; } }
+.tswitch *, .tswitch *::before, .tswitch *::after { transition: none !important; }
