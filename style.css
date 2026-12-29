@@ -103,3 +103,6 @@ html[data-theme="dark"] .tbtn .sun { display: block; }
 html[data-theme="dark"] .tbtn .moon { display: none; }
 @media (prefers-reduced-motion: reduce) { .liquid i { animation: none; } }
 .tswitch *, .tswitch *::before, .tswitch *::after { transition: none !important; }
+
+@media (max-width: 420px) { table { width: 100%; table-layout: fixed; } th, td { padding-inline: 2px; overflow-wrap: anywhere; } table input { width: 100%; min-width: 0; box-sizing: border-box; } }
+@media (max-width: 420px) { table th { font-size: 0.62rem !important; letter-spacing: 0 !important; overflow-wrap: normal; } table input { padding-inline: 6px !important; } select { max-width: 100%; } label { max-width: 100%; min-width: 0; } }
