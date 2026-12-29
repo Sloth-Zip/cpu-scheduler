@@ -24,8 +24,14 @@
     var f = lq.querySelector(".follow");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer: fine)").matches) return;
     var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, r = f.offsetWidth / 2;
-    addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() { x += (tx - x) * 0.06; y += (ty - y) * 0.06; f.style.transform = "translate3d(" + (x - r) + "px," + (y - r) + "px,0)"; requestAnimationFrame(loop); })();
+    var moving = false;
+    function loop() {
+      x += (tx - x) * 0.06; y += (ty - y) * 0.06; f.style.transform = "translate3d(" + (x - r) + "px," + (y - r) + "px,0)";
+      moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.5; // rest once it has caught up
+      if (moving) requestAnimationFrame(loop);
+    }
+    addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; if (!moving) { moving = true; requestAnimationFrame(loop); } }, { passive: true });
+    loop();
   }
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
 })();
